@@ -1,0 +1,11 @@
+{
+  "name": "antigravity-quota",
+  "label": "Antigravity Quota",
+  "description": "Google One Pro / Antigravity quota limits — Gemini 5-hour and weekly usage in the desktop status bar",
+  "icon": "Rocket",
+  "version": "1.1.0",
+  "tab": {
+    "hidden": true
+  },
+  "api": "plugin_api.py"
+}

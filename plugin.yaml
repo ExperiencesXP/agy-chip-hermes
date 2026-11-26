@@ -1,0 +1,27 @@
+# Antigravity Quota — Google One Pro / Gemini limits in the desktop status bar.
+#
+# Two halves, installed as one folder:
+#   dashboard/plugin_api.py  -> GET /api/plugins/antigravity-quota/limits
+#   desktop/plugin.js        -> the statusBar.right chip (copied into
+#                               $HERMES_HOME/desktop-plugins/ by the app shell)
+#
+# The desktop half is opt-in: it inventories in Capabilities -> Plugins and stays
+# off until it is switched on.
+
+name: antigravity-quota
+version: 1.1.0
+manifest_version: 2
+api_version: 1
+description: "Google One Pro / Antigravity quota limits — Gemini 5-hour and weekly usage (plus secondary pools), asked of the agy CLI (zero inference), in the desktop status bar."
+author: Alexander Noah Morthorst (ExperiencesXP), Hermes Agent
+license: MIT
+homepage: https://one.google.com
+tags: [desktop, statusbar, gemini, antigravity, google, subscription, usage]
+requires_plugins:
+  - id: antigravity-subscription-directsdk
+    version_range: ">=1.0"
+config_schema:
+  poll_seconds:
+    type: int
+    default: 120
+    description: "Background refresh interval for the status-bar chip, in seconds. 0 = only after a turn completes."
